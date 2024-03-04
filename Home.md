@@ -1,0 +1,3 @@
+# Welcome to the Sudoku Wiki!
+The Wiki is still being editing...
+
