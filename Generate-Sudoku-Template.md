@@ -14,4 +14,4 @@ void get_matrix();
 ```
 Note that the statement _if(multi_off || (empty_line_check() && empty_pair_check()))_ in function _get_matrix()_ would exclude template with multiple answers, check more information in the page [Exclude Multiple Answers](https://github.com/cookieeikooc/Sudoku/wiki/Exclude-Multiple-Answers)
 
-##Details
+## Details
