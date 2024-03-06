@@ -1,4 +1,4 @@
-# Generate Sudoku Template with the Possibility of Multiple Answers
+# Template with the Possibility of Multiple Answers
 This page will show you functions that generate template with the possibility of multiple answers, and the algorithm detail of the functions.
 
 ## Code
