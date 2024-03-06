@@ -35,3 +35,15 @@ Variables:
 These functions receives the position and the value of the element, and checks if the value is already in the row, column or box. If the value hasn't been used, it returns _True_, else _False_.
 
 ### **_dia_box_fill();_**
+To generate a template, we can see that the diagonal boxes aren't related to each other because there's no two elements that share the same row or column.
+```
+1 2 3 0 0 0 0 0 0
+4 5 6 0 0 0 0 0 0
+7 8 9 0 0 0 0 0 0
+0 0 0 9 8 7 0 0 0
+0 0 0 6 5 4 0 0 0
+0 0 0 3 2 1 0 0 0
+0 0 0 0 0 0 1 3 5
+0 0 0 0 0 0 7 9 2
+0 0 0 0 0 0 4 6 8
+```
