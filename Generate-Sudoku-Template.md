@@ -49,3 +49,5 @@ To generate a template, we can see that the diagonal boxes aren't related to eac
 ```
 In this way, we only need to do three box check.
 
+### **_remain_fill(int i, int j);_**
+
