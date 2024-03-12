@@ -47,3 +47,5 @@ To generate a template, we can see that the diagonal boxes aren't related to eac
 0 0 0 0 0 0 7 9 2
 0 0 0 0 0 0 4 6 8
 ```
+In this way, we only need to do three box check.
+
