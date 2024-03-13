@@ -95,6 +95,8 @@ else { //bottom box
 
 > So, if the position is in the top left box, jump to the middle box of the same row. (because the top left box is already filled by `void dia_box_fill();`).
 
+
+
 > `mat != 4 && i < mat - sqrmat` means the middle box row, but since a 4 by 4 Sudoku doesn't have a middle box row, `mat` can't be 4.
 > - for `j == int(i / sqrmat) * sqrmat`, `int(i / sqrmat)` means the row value of the box(can only be 0, 1, 2 in a 9 by 9 Sudoku), and `int(i / sqrmat) * sqrmat` means the position of the top left elements of a box. For example the top left position of box(1, 1) is (1\*3, 1*3) = (3, 3). With this calculation, position (4, 5) will be (3, 3), which indicates the position of the top left element of the box the given element sits.
 > - `j += sqrmat` set the column position one box right.
