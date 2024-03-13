@@ -25,11 +25,11 @@ This function reset all 2D arrays and creates a Sudoku template which is generat
 3. Remove an amount of elements.
     
 Variables:
-- **_dif_** (int): The difficulty of Sudoku, which determines the number of elements to remove.
-- **_mat_** (int): Indicates that it's a 4 by 4, 9 by 9 or 16 by 16 Sudoku.
-- **_base[16][16]_** (char): The template with no element removed.
-- **_display[16][16]_** (char): Initial matrix displayed with elements removed, which indicates the elements removed.
-- **_ans[16][16]_** (char): Matrix that storages user input, which is compared with **_base[16][16]_** to check if the user input is correct.
+- `dif` (int): The difficulty of Sudoku, which determines the number of elements to remove.
+- `mat` (int): Indicates that it's a 4 by 4, 9 by 9 or 16 by 16 Sudoku.
+- `base[16][16]` (char): The template with no element removed.
+- `display[16][16]` (char): Initial matrix displayed with elements removed, which indicates the elements removed.
+- `ans[16][16]` (char): Matrix that storages user input, which is compared with `base[16][16]` to check if the user input is correct.
 
 ### **_row_check(); column_check(); box_check();_**
 These functions receives the position and the value of the element, and checks if the value is already in the row, column or box. If the value hasn't been used, it returns **_True_**, else **_False_**.
@@ -57,8 +57,8 @@ if (i < mat-1 && j >= mat) {
         j = 0; //set to the left column
     }
 ```
-> - **_i < mat-1_** means that the position is not in the last row.
-> - **_j >= mat_** means that the position exceed the right edge of a row.
+> - `i < mat-1` means that the position is not in the last row.
+> - `j >= mat` means that the position exceed the right edge of a row.
 
 > So, if the position exceed the right edge, down a row and set to the left.
 
@@ -67,7 +67,7 @@ if (i < mat-1 && j >= mat) {
 if (i >= mat && j >= mat)
         return true;
 ```
-> **_i >= mat && j >= mat_** means that we have finish the remaining fill.
+> `i >= mat && j >= mat` means that we have finish the remaining fill.
 ***
 ```
 if (i < sqrmat) {
@@ -88,20 +88,39 @@ else { //bottom box
     }
 }
 ```
-> - **_sqrmat_** means the square root of **_mat_**.
-> - **_i < sqrmat_** means the top box row.
-> - **_j < sqrmat_** means the left box row.
-> - **_j = sqrmat_** means to set the position to the left element of the top middle box.
+> - `sqrmat` means the square root of **_mat_**.
+> - `i < sqrmat` means the top box row.
+> - `j < sqrmat` means the left box row.
+> - `j = sqrmat` means to set the position to the left element of the top middle box.
 
-> So, if the position is in the top left box, jump to the middle box of the same row. (because the top left box is already filled by **_void dia_box_fill();_**).
+> So, if the position is in the top left box, jump to the middle box of the same row. (because the top left box is already filled by `void dia_box_fill();`).
 
-> - **_mat != 4 && i < mat - sqrmat_** means the middle box row, but since a 4 by 4 Sudoku doesn't have a middle box row, **_mat_** can't be 4.
-> - for **_j == int(i / sqrmat) * sqrmat_**, **_int(i / sqrmat)_** means the row value of the box(can only be 0, 1, 2 in a 9 by 9 Sudoku), and **_int(i / sqrmat) * sqrmat_** means the position of the top left elements of a box. For example the top left position of box(1, 1) is (1\*3, 1*3) = (3, 3). With this calculation, position (4, 5) will be (3, 3), which indicates the position of the top left element of the box the given position sits.
-> - **_j += sqrmat_** set the column position one box right.
+> `mat != 4 && i < mat - sqrmat` means the middle box row, but since a 4 by 4 Sudoku doesn't have a middle box row, `mat` can't be 4.
+> - for `j == int(i / sqrmat) * sqrmat`, `int(i / sqrmat)` means the row value of the box(can only be 0, 1, 2 in a 9 by 9 Sudoku), and `int(i / sqrmat) * sqrmat` means the position of the top left elements of a box. For example the top left position of box(1, 1) is (1\*3, 1*3) = (3, 3). With this calculation, position (4, 5) will be (3, 3), which indicates the position of the top left element of the box the given element sits.
+> - `j += sqrmat` set the column position one box right.
 
 > So, if the position is in the middle box, set the column position to the middle right box.
 
-> - **_j == mat - sqrmat_** means the bottom right box. Like j = 9 - 3 = 6 which is the left column of the right box.
+> - `j == mat - sqrmat_` means the bottom right box. Like j = 9 - 3 = 6 which is the left column of the right box.
 
-> So, if the position is in the bottom row, it will jump through the right box, and if it exceeds the last row, return true
- 
+> So, if the position is in the bottom row, it will jump through the right box, and if it exceeds the last row, return **_True_**
+***
+```
+for (int k = 1; k <= mat; k++) {
+    char value;
+    if(k < 10) //int to char
+        value = k+48;
+    else
+        value = k+55;
+    if (row_check(i, value) && column_check(j, value) && box_check(i - i%sqrmat, j - j%sqrmat, value)) { //check value
+        base[i][j] = value;
+        if (remain_fill(i, j+1))
+            return true; //recursion
+        base[i][j] = '0';
+    }
+}
+return false;
+```
+> - for `box_check(i - i%sqrmat, j - j%sqrmat, value)`, `i - i%sqrmat, j - j%sqrmat, value` will be the position of the top left elements of the box the given element sits.
+
+> This for loop will fill the elements from start to end. First fill the 1st element, 2ed, and so on, till it reaches a element that can't be fill with any number from 1 to 9, which means there must be at least one element which is invalid (since the for loop is from 1 to 9, for example, even though 2 is valid now, it doesn't means 3, 4,..., 9 is invalid, and 2 may be invalid after considering the remaining elements behind). It will start the changes from the elements one position forward, two positions forward..., till every element is valid.
