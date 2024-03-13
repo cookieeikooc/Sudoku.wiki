@@ -199,3 +199,7 @@ The work flow is easy to understand, fill diagonal boxes, fill remaining, remove
 # 0 4 2    # 0 2 4
 ```
 Look at the filled diagonal boxes, they are all valid, but the element with "#", they can't be filled with any number, and the result will end up with the remaining being 0 (check out the `base[i][j] = '0';` in `bool remain_fill(int i, int j)`). Any filled diagonal boxes in this kind of form should be discarded and rebuilt.
+
+Note that some parts in `void get_matrix()` are removed compared to the original code because it's for the exclusion of multiple answers.
+
+This is The End of the Page
